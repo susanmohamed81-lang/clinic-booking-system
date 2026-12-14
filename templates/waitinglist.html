@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Waiting List - Gynecology Clinic</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            text-align: center;
+            margin-top: 50px;
+        }
+        h1 { color: #c2185b; }
+        .form-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            width: 400px;
+            margin: 20px auto;
+            text-align: left;
+        }
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #c2185b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        th {
+            background-color: #c2185b;
+            color: white;
+            padding: 12px;
+        }
+        td { padding: 12px; border-bottom: 1px solid #ddd; }
+        a { color: #c2185b; }
+    </style>
+</head>
+<body>
+    <h1>⏳ Waiting List</h1>
+
+    <!-- Join Waiting List Form -->
+    <div class="form-box">
+        <h3>Join Waiting List</h3>
+        <form method="POST" action="/waitinglist">
+
+            <label>Select Doctor</label>
+            <select name="doctor">
+                <option>Dr. Sarah Wanjiku</option>
+                <option>Dr. Amina Hassan</option>
+                <option>Dr. Grace Muthoni</option>
+                <option>Dr. Faith Achieng</option>
+            </select>
+
+            <button type="submit">Join Waiting List</button>
+        </form>
+    </div>
+
+    <!-- Show current waiting list position -->
+    <h2>Your Position in Waiting List</h2>
+
+    {% if waiting %}
+    <table>
+        <tr>
+            <th>Position</th>
+            <th>Doctor</th>
+            <th>Date Joined</th>
+            <th>Status</th>
+        </tr>
+        {% for i in range(waiting|length) %}
+        <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ waiting[i][2] }}</td>
+            <td>{{ waiting[i][3] }}</td>
+            <td>{{ waiting[i][4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>You are not on any waiting list yet!</p>
+    {% endif %}
+
+    <br>
+    <a href="/dashboard">← Back to Dashboard</a>
+</body>
+</html>

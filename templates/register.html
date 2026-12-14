@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Gynecology Clinic</title>
+    <style>
+        /* Page background and font */
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+        /* The white box in the middle */
+        .form-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+        /* Title at top of form */
+        h2 {
+            color: #c2185b;
+            text-align: center;
+        }
+        /* Each input box */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        /* Register button */
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        /* Already have account link */
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+        a {
+            color: #c2185b;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <!-- Form Title -->
+        <h2>🏥 Patient Registration</h2>
+
+        <!-- Registration Form -->
+        <form method="POST" action="/register">
+
+            <!-- Full Name -->
+            <label>Full Name</label>
+            <input type="text" name="name" 
+                   placeholder="Enter your full name" required>
+
+            <!-- Email -->
+            <label>Email Address</label>
+            <input type="email" name="email" 
+                   placeholder="Enter your email" required>
+
+            <!-- Phone Number -->
+            <label>Phone Number</label>
+            <input type="tel" name="phone" 
+                   placeholder="Enter your phone number" required>
+
+            <!-- Password -->
+            <label>Password</label>
+            <input type="password" name="password" 
+                   placeholder="Create a password" required>
+
+            <!-- Submit Button -->
+            <button type="submit">Register</button>
+        </form>
+
+        <!-- Link to Login -->
+        <div class="login-link">
+            <p>Already have an account? 
+                <a href="/login">Login here</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Dashboard - Gynecology Clinic</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            text-align: center;
+            margin-top: 50px;
+        }
+        h1 { color: #c2185b; }
+        h3 { color: #555; }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        th {
+            background-color: #c2185b;
+            color: white;
+            padding: 12px;
+        }
+        td { padding: 12px; border-bottom: 1px solid #ddd; }
+        .booked { color: green; font-weight: bold; }
+        .cancelled { color: red; font-weight: bold; }
+        .logout-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #f44336;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>👩‍⚕️ Doctor Dashboard</h1>
+    <h3>Welcome, Dr. {{ doctor_name }}!</h3>
+    <p>Here are all your appointments:</p>
+
+    {% if appointments %}
+    <table>
+        <tr>
+            <th>Patient ID</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+        {% for apt in appointments %}
+        <tr>
+            <td>{{ apt[1] }}</td>
+            <td>{{ apt[3] }}</td>
+            <td>{{ apt[4] }}</td>
+            <td class="{{ apt[5]|lower }}">{{ apt[5] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>You have no appointments yet!</p>
+    {% endif %}
+
+    <br>
+    <a href="/logout" class="logout-btn">🚪 Logout</a>
+</body>
+</html>

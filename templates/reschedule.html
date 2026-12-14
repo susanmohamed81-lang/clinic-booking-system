@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reschedule - Gynecology Clinic</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+        .form-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+        h2 { color: #c2185b; text-align: center; }
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .back { text-align: center; margin-top: 15px; }
+        a { color: #c2185b; }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>🔄 Reschedule Appointment</h2>
+
+        <form method="POST">
+
+            <label>Select New Date</label>
+            <input type="date" name="date" required>
+
+            <label>Select New Time</label>
+            <select name="time">
+                <option>8:00 AM</option>
+                <option>9:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+                <option>4:00 PM</option>
+            </select>
+
+            <button type="submit">🔄 Reschedule</button>
+
+        </form>
+
+        <div class="back">
+            <a href="/appointments">← Back to Appointments</a>
+        </div>
+    </div>
+</body>
+</html>
